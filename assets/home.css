@@ -1,0 +1,111 @@
+/* Homepage redesign — editorial, photo-first layout. Loaded only by index.html,
+   after styles.css and site.css, so the other pages are unaffected. */
+
+body.home {
+  max-width: none;
+  background: #fff;
+  color: #151312;
+  font-family: "DM Sans", system-ui, sans-serif;
+}
+.home h1, .home h2, .home h3 {
+  font-family: "Cormorant", Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.home a { color: inherit; }
+/* the homepage is full-bleed; other pages cap their content width */
+body.home > * { max-width: none; }
+
+/* — photo deck: two photos per screen, next pair slides up over the last —
+   Each pair is sticky under the 72px header. The .snap markers sit in normal
+   flow where each pair starts, so one scroll lands on one pair. */
+html.home-snap { scroll-snap-type: y mandatory; }
+.snap { display: block; height: 0; scroll-margin-top: 72px; scroll-snap-align: start; scroll-snap-stop: always; }
+/* taller than the screen, so it scrolls freely once you're in it */
+.after { position: relative; background: #fff; scroll-margin-top: 72px; scroll-snap-align: start; }
+.panels {
+  position: sticky; top: 72px;
+  display: grid; grid-template-columns: 1fr 1fr;
+  height: calc(100vh - 72px); height: calc(100svh - 72px);
+  overflow: hidden; background: #fff;
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, .18);
+}
+.panel { position: relative; margin: 0; min-height: 0; overflow: hidden; background: #a38876; }
+.panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.panels.solo { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+/* the whole photo is shown, centred; a blurred copy of the same wall fills any space around it */
+.solo .panel { background: #3a3835; }
+.solo .panel::before {
+  content: ""; position: absolute; inset: -30px;
+  background: url(img/web/wall-logo-wide.jpg) center / cover;
+  filter: blur(28px) brightness(.75);
+}
+.solo .panel img { object-fit: contain; object-position: center; }
+/* phones use the portrait photo, so the blur uses it too */
+@media (max-width: 760px) {
+  .solo .panel::before { background-image: url(img/web/wall-logo.jpg); }
+}
+.panel-text {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 90px 24px 28px; color: #fff;
+  background: linear-gradient(transparent, rgba(0, 0, 0, .72));
+}
+.panel-text h1 { font-size: clamp(40px, 5vw, 68px); line-height: 1; margin: 0 0 10px; }
+.panel-text h2 { font-size: clamp(28px, 3vw, 38px); line-height: 1.05; margin: 0 0 6px; }
+.panel-text p { max-width: 42ch; margin: 0 0 6px; font-size: 14px; }
+.panel-text .price { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+
+.jb-btn {
+  display: inline-block; margin-top: 10px; padding: 12px 30px;
+  background: #000; border: 1px solid #000; text-decoration: none;
+  font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
+}
+.home a.jb-btn { color: #fff; }
+.jb-btn:hover { background: #333; }
+
+.center-block { padding: 56px 24px; text-align: center; }
+.center-block p { margin: 18px auto 0; max-width: 60ch; font-size: 13px; color: #6b6560; }
+
+/* — story — */
+.story {
+  display: grid; grid-template-columns: 1.2fr .8fr; gap: 64px; align-items: center;
+  max-width: 1100px; margin: 0 auto; padding: 72px 24px;
+}
+.story h2, .visit h2 { font-size: clamp(34px, 4vw, 46px); margin: 0 0 16px; }
+.story p { font-size: 16px; line-height: 1.7; color: #4a4541; }
+.story img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+
+/* — visit — */
+.visit {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+  max-width: 1100px; margin: 0 auto; padding: 24px 24px 80px;
+}
+.visit p { color: #4a4541; }
+.visit iframe { display: block; width: 100%; height: 360px; border: 0; }
+
+/* — footer — */
+.jb-footer { border-top: 1px solid #eee; padding: 48px 24px 28px; }
+.jb-footer .cols {
+  display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px;
+  max-width: 1100px; margin: 0 auto;
+}
+.jb-footer h3 { font-size: 24px; margin: 0 0 10px; }
+.jb-footer a {
+  display: block; padding: 5px 0; text-decoration: none;
+  font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+}
+.jb-footer .copyright { max-width: 1100px; margin: 36px auto 0; font-size: 12px; color: #6b6560; }
+
+@media (max-width: 760px) {
+  .story, .visit { grid-template-columns: 1fr; gap: 28px; }
+  .jb-footer .cols { grid-template-columns: 1fr; }
+  /* phones keep two photos per screen, stacked */
+  .panels { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+  .panel.wall img { object-position: center 62%; }
+  .panel-text { padding: 48px 16px 14px; }
+  .panel-text h1 { font-size: 34px; }
+  .panel-text h2 { font-size: 26px; }
+  .panel-text p:not(.price) { display: none; }
+  .jb-btn { padding: 10px 20px; }
+}

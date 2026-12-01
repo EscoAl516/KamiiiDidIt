@@ -46,7 +46,8 @@
 }
 
 html { background: var(--color-bg); }
-body { max-width: 1280px; margin: 0 auto; }
+/* content is capped at 1280px, but the header spans the full window */
+body > :not(.site-nav) { max-width: 1280px; margin-left: auto; margin-right: auto; }
 
 /* Primary button text needs to read on the gold fill in both themes —
    the design system's default .btn-primary color is --color-bg, which is

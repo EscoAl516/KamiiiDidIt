@@ -1,119 +1,167 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="home-snap">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KamiDidIt — Braiding in Garden City, NY</title>
-<meta name="description" content="Kamia Tolley braids out of Garden City, NY — knotless, box, twists and locs, one chair at a time. Book online with a $20 deposit.">
+<meta name="description" content="Kamia Tolley braids out of Garden City, NY — knotless, box, twists and locs. Book online and confirm with a $20 deposit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@1,500&family=DM+Sans:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/styles.css">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/header.css">
+<link rel="stylesheet" href="assets/home.css">
 </head>
-<body>
+<body class="home">
 
-<header class="nav site-nav">
-  <a class="nav-brand" href="index.html"><img class="nav-logo" src="assets/logo.png" alt="KamiiiDidIt"></a>
-  <nav class="nav-links">
-    <a href="index.html" aria-current="page">Styles</a>
-    <a href="about.html">About</a>
-    <a href="reviews.html">Reviews</a>
-    <a href="contact.html">Contact</a>
-  </nav>
-  <a class="btn btn-primary" href="book.html">Book</a>
+<header class="site-nav">
   <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navPanel" aria-label="Menu">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
   </button>
-  <div class="nav-panel" id="navPanel">
+  <a class="logo-link" href="index.html"><img class="nav-logo" src="assets/logo.png" alt="KamiiiDidIt"></a>
+  <a class="header-book" href="book.html">Book</a>
+  <nav class="nav-panel" id="navPanel">
     <a href="index.html" aria-current="page">Styles</a>
     <a href="about.html">About</a>
     <a href="reviews.html">Reviews</a>
     <a href="contact.html">Contact</a>
-    <a class="btn btn-primary" href="book.html">Book an appointment</a>
-  </div>
+    <a href="book.html">Book an appointment</a>
+  </nav>
 </header>
 
-<section class="hero">
-  <div>
-    <div class="page-kicker">GARDEN CITY, NY · BY APPOINTMENT</div>
-    <h1>Braids that hold</h1>
-    <p>Kamia Tolley has been braiding years. Knotless, box, twists, locs, etc... Booked one chair at a time, so you are never rushed through.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary blueprint" href="book.html" style="padding:12px 22px;font-size:16px"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>Book an appointment</a>
-      <a class="btn btn-secondary" href="#what-i-braid" style="padding:12px 22px;font-size:16px">See the styles</a>
-    </div>
-  </div>
-  <div class="ph blueprint" style="height:420px"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-    <img class = "card-photo-me" src = "assets/img/Wall-Logo.jpeg" alt = "Wall-Logo" style="object-position: center 80%;">
-  </div></section>
+<main>
 
-<div class="info-strip">
-  <div><div class="eyebrow">HOURS</div><div class="value">Tue · Thu · Fri · Sat · Sun, 10:30–6</div></div>
-  <div><div class="eyebrow">DEPOSIT</div><div class="value">$20 to hold your chair</div></div>
-  <div><div class="eyebrow">STYLES</div><div class="value">11 protective styles</div></div>
+<div class="deck">
+<i class="snap"></i>
+<section class="panels solo">
+  <figure class="panel wall">
+    <picture>
+      <source media="(max-width: 760px)" srcset="assets/img/web/wall-logo.jpg">
+      <img src="assets/img/web/wall-logo-wide.jpg" alt="The Kamiiididit Beauty Salon sign on the studio wall">
+    </picture>
+    <figcaption class="panel-text">
+      <h1>Braids that hold</h1>
+      <p>Kamia Tolley has been braiding years. Knotless, box, twists, locs, etc... Booked one chair at a time, so you are never rushed through.</p>
+      <a class="jb-btn" href="book.html">Book an appointment</a>
+    </figcaption>
+  </figure>
+</section>
+<i class="snap"></i>
+<section class="panels" id="what-i-braid">
+  <figure class="panel">
+    <img src="assets/img/knotless-braids.jpg" alt="Knotless braids" style="object-position: center 15%;" loading="lazy">
+    <figcaption class="panel-text">
+      <h2>Knotless Braids</h2>
+      <p>No tension at the root. Kindest option for fine edges.</p>
+      <p class="price">From $220 · 6–8 hrs</p>
+      <a class="jb-btn" href="book.html">Book now</a>
+    </figcaption>
+  </figure>
+  <figure class="panel">
+    <img src="assets/img/box-braids.jpg" alt="Box braids" style="object-position: center 25%;" loading="lazy">
+    <figcaption class="panel-text">
+      <h2>Box Braids</h2>
+      <p>The classic. Any size, any length, parted clean.</p>
+      <p class="price">From $180 · 5–7 hrs</p>
+      <a class="jb-btn" href="book.html">Book now</a>
+    </figcaption>
+  </figure>
+</section>
+<i class="snap"></i>
+<section class="panels">
+  <figure class="panel">
+    <img src="assets/img/senegalese-twist.jpg" alt="Senegalese twist" style="object-position: center 20%;" loading="lazy">
+    <figcaption class="panel-text">
+      <h2>Senegalese Twist</h2>
+      <p>Smooth rope twists with a soft shine.</p>
+      <p class="price">From $180 · 5–6 hrs</p>
+      <a class="jb-btn" href="book.html">Book now</a>
+    </figcaption>
+  </figure>
+  <figure class="panel">
+    <img src="assets/img/faux-locs.jpg" alt="Faux locs" style="object-position: center 25%;" loading="lazy">
+    <figcaption class="panel-text">
+      <h2>Faux Locs</h2>
+      <p>Wrapped locs, as short or as long as you want them.</p>
+      <p class="price">From $220 · 6–7 hrs</p>
+      <a class="jb-btn" href="book.html">Book now</a>
+    </figcaption>
+  </figure>
+</section>
+<i class="snap"></i>
+<section class="panels">
+  <figure class="panel">
+    <img src="assets/img/micro.jpg" alt="Micro braids" style="object-position: center 20%;" loading="lazy">
+    <figcaption class="panel-text">
+      <h2>Micro Braids</h2>
+      <p>Fine and detailed. A long day in the chair, months of wear.</p>
+      <p class="price">From $320 · 8+ hrs</p>
+      <a class="jb-btn" href="book.html">Book now</a>
+    </figcaption>
+  </figure>
+  <figure class="panel">
+    <img src="assets/img/lemonade-braids.jpg" alt="Lemonade braids" style="object-position: center 25%;" loading="lazy">
+    <figcaption class="panel-text">
+      <h2>Lemonade Braids</h2>
+      <p>Side-swept feed-ins, laid straight back.</p>
+      <p class="price">From $140 · 3–4 hrs</p>
+      <a class="jb-btn" href="book.html">Book now</a>
+    </figcaption>
+  </figure>
+</section>
 </div>
 
-<section class="section" id="what-i-braid">
-  <div class="section-title-row">
-    <h2 style="font-size:40px;margin:0">What I braid</h2>
-    <span class="eyebrow">PRICES START AT — LENGTH AND SIZE ADJUST THE TOTAL</span>
+<div class="after">
+
+<div class="center-block">
+  <a class="jb-btn" href="https://kamididit.setmore.com">View all services</a>
+  <p>Also on the menu: Kinky Twist, Crochet Hair, Feed In Braids, Half Corn Rows Half Box Braids and Butterfly Locs. Prices start at the amounts shown; length and size adjust the total.</p>
+</div>
+
+<section class="story">
+  <div>
+    <h2>KamiDidIt</h2>
+    <p>This is KamiDidIt, braiding out of Garden City, NY. I specialize in protective styles like box braids, knotless braids, twists and locs.</p>
+    <a class="jb-btn" href="about.html">Read my story</a>
   </div>
-  <div class="braid-grid">
-    <div class="card blueprint"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      <img class="card-photo" src="assets/img/box-braids.jpg" alt="Box braids" style="object-position: center 20%;">
-      <div class="card-title">Box Braids</div><p class="card-body">The classic. Any size, any length, parted clean.</p>
-      <div class="card-meta"><span class="tag tag-accent">from $180</span><span>5–7 hrs</span></div></div>
-    <div class="card blueprint"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      <img class="card-photo" src="assets/img/knotless-braids.jpg" alt="Knotless braids" style="object-position: center 10%;">
-      <div class="card-title">Knotless Braids</div><p class="card-body">No tension at the root. Kindest option for fine edges.</p>
-      <div class="card-meta"><span class="tag tag-accent">from $220</span><span>6–8 hrs</span></div></div>
-    <div class="card blueprint"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      <img class="card-photo" src="assets/img/micro.jpg" alt="Micro Braids" style="object-position: center 5%;">
-      <div class="card-title">Micro Braids</div><p class="card-body">Fine and detailed. A long day in the chair, months of wear.</p>
-      <div class="card-meta"><span class="tag tag-accent">from $320</span><span>8+ hrs</span></div></div>
-    <div class="card blueprint"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      <img class="card-photo" src="assets/img/senegalese-twist.jpg" alt="Senegalese twist" style="object-position: center 5%;">
-      <div class="card-title">Senegalese Twist</div><p class="card-body">Smooth rope twists with a soft shine.</p>
-      <div class="card-meta"><span class="tag tag-accent">from $180</span><span>5–6 hrs</span></div></div>
-    <div class="card blueprint"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      <img class="card-photo" src="assets/img/faux-locs.jpg" alt="Faux locs" style="object-position: center 10%;">
-      <div class="card-title">Faux Locs</div><p class="card-body">Wrapped locs, as short or as long as you want them.</p>
-      <div class="card-meta"><span class="tag tag-accent">from $220</span><span>6–7 hrs</span></div></div>
-    <div class="card blueprint"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      <img class="card-photo" src="assets/img/lemonade-braids.jpg" alt="Lemonade braids" style="object-position: center 5%;">
-      <div class="card-title">Lemonade Braids</div><p class="card-body">Side-swept feed-ins, laid straight back.</p>
-      <div class="card-meta"><span class="tag tag-accent">from $140</span><span>3–4 hrs</span></div></div>
-  </div>
-  <div class="also-on-menu">
-    <span class="eyebrow">ALSO ON THE MENU</span>
-    <span class="tag tag-outline">Kinky Twist</span><span class="tag tag-outline">Crochet Hair</span><span class="tag tag-outline">Feed In Braids</span><span class="tag tag-outline">Half Corn Rows Half Box Braids</span><span class="tag tag-outline">Butterfly Locs</span>
-  </div>
+  <img src="assets/img/web/kami.jpg" alt="Kamia" loading="lazy">
 </section>
 
-<div class="ink-band" style="margin-top:64px">
-  <div class="ink-band-grid">
-    <div><p class="quote">"Six hours went by and my scalp never once hurt. I have been back every eight weeks since."</p><div class="attrib">DANIELLE R. · KNOTLESS BRAIDS</div></div>
-    <div><p class="quote">"Kamia takes one client at a time. You get her full attention and you leave on time."</p><div class="attrib">TASHA M. · BOX BRAIDS</div></div>
-    <div><p class="quote">"She did my daughter's first set of feed-ins and made her feel like a grown woman."</p><div class="attrib">RENEE B. · FEED IN BRAIDS</div></div>
-  </div>
-  <div style="margin-top:34px"><a class="btn" href="reviews.html">Read all reviews</a></div>
-</div>
-
-<div class="visit-grid">
+<section class="visit">
   <div>
-    <h2 style="font-size:34px;margin:0 0 10px">Come see me</h2>
-    <p style="color:var(--color-neutral-800);max-width:36ch">Garden City, NY. Exact address goes out with your booking confirmation.</p>
-    <div class="hours-list">
-      <div>Tuesday · 10:30 AM – 6:00 PM</div><div>Thursday · 10:30 AM – 6:00 PM</div><div>Friday · 10:30 AM – 6:00 PM</div><div>Saturday · 10:30 AM – 6:00 PM</div><div>Sunday · 10:30 AM – 6:00 PM</div>
-      <div class="closed">Closed Monday and Wednesday</div>
+    <h2>Come see me</h2>
+    <p>Garden City, NY. Exact address goes out with your booking confirmation.</p>
+    <p>Tuesday and Thursday to Sunday, 10:30 AM – 6:00 PM<br>Closed Monday and Wednesday</p>
+    <p>A $20 Zelle deposit confirms your appointment.</p>
+  </div>
+  <iframe src="https://maps.google.com/maps?q=Garden%20City%2C%20NY&z=13&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of Garden City, NY"></iframe>
+</section>
+
+
+
+<footer class="jb-footer">
+  <div class="cols">
+    <div>
+      <h3>KamiDidIt</h3>
+      <p>Protective styling in Garden City, NY, by appointment.</p>
+    </div>
+    <div>
+    <a href="index.html">Styles</a>
+    <a href="about.html">About</a>
+    <a href="reviews.html">Reviews</a>
+    <a href="contact.html">Contact</a>
+    </div>
+    <div>
+      <a href="book.html">Book</a>
+      <a href="https://www.instagram.com/Kamiiididit/">Instagram</a>
     </div>
   </div>
-  <div class="blueprint" style="height:260px"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><iframe src="https://maps.google.com/maps?q=Garden%20City%2C%20NY&z=13&output=embed" width="100%" height="100%" style="border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of Garden City, NY"></iframe></div>
-</div>
-
-<footer class="site-footer">
-  <span class="nav-brand">KAMIIIDIDIT</span>
-  <span>@Kamiiididit</span>
-  <span class="copyright">© 2026 Kamia Tolley · Garden City, NY</span>
+  <p class="copyright">© 2026 Kamia Tolley · Garden City, NY</p>
 </footer>
+
+</div>
+</main>
 
 <script src="assets/site.js"></script>
 </body>

@@ -351,8 +351,56 @@
     showStep(1);
   }
 
+  // Homepage photo deck: one wheel or trackpad scroll moves exactly one pair
+  // of photos. Touch swipes and the keyboard use the CSS scroll snapping.
+  function initDeck() {
+    var screens = document.querySelectorAll(".deck .panels");
+    if (!screens.length) return;
+    var busyUntil = 0;
+
+    // Animated here rather than with the browser's smooth scrolling, which
+    // jumps straight to the target when system animations are turned off.
+    // Snapping is paused meanwhile so it doesn't fight the in-between frames.
+    function slideTo(top) {
+      var root = document.documentElement;
+      var from = window.scrollY;
+      var start = null;
+      root.style.scrollSnapType = "none";
+      requestAnimationFrame(function frame(now) {
+        if (start === null) start = now;
+        var t = Math.min(1, (now - start) / 600);
+        var eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2;
+        window.scrollTo(0, from + (top - from) * eased);
+        if (t < 1) requestAnimationFrame(frame);
+        else root.style.scrollSnapType = "";
+      });
+    }
+
+    window.addEventListener("wheel", function (e) {
+      if (e.ctrlKey || !e.deltaY || document.querySelector(".site-nav.is-open")) return;
+      var h = screens[0].offsetHeight;
+      var end = h * screens.length; // where the normal page below begins
+      var y = window.scrollY;
+      var down = e.deltaY > 0;
+      var step = e.deltaMode === 1 ? 40 : 1;
+      // below the deck, scroll normally unless this scroll would re-enter it
+      if (down ? y >= end - 2 : y + e.deltaY * step >= end + 2) return;
+      e.preventDefault();
+      var now = Date.now();
+      if (now < busyUntil) {
+        // swallow the tail of a trackpad flick so it doesn't skip a screen
+        busyUntil = Math.max(busyUntil, now + 180);
+        return;
+      }
+      busyUntil = now + 700;
+      var next = y > end + 2 ? screens.length : Math.round(y / h) + (down ? 1 : -1);
+      slideTo(Math.max(0, Math.min(screens.length, next)) * h);
+    }, { passive: false });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initNav();
     initWizard();
+    initDeck();
   });
 })();
