@@ -28,8 +28,8 @@ html.home-snap { scroll-snap-type: y mandatory; }
   position: sticky; top: 72px;
   display: grid; grid-template-columns: 1fr 1fr;
   height: calc(100vh - 72px); height: calc(100svh - 72px);
-  /* phones: follow the browser's collapsing toolbar so the next photo can't peek out below */
-  height: calc(100dvh - 72px);
+  /* phones: size to the tallest the screen gets (browser toolbar collapsed) so the next photo can't peek out below */
+  height: calc(100lvh - 72px);
   overflow: hidden; background: #fff;
   box-shadow: 0 -8px 24px rgba(0, 0, 0, .18);
 }
@@ -44,9 +44,10 @@ html.home-snap { scroll-snap-type: y mandatory; }
   filter: blur(28px) brightness(.75);
 }
 .solo .panel img { object-fit: contain; object-position: center; }
-/* phones use the portrait photo, so the blur uses it too */
+/* phones use a tall photo that fills the whole screen */
 @media (max-width: 760px) {
-  .solo .panel::before { background-image: url(img/web/wall-logo.jpg); }
+  .solo .panel::before { background-image: url(img/web/wall-logo-tall.jpg); }
+  .solo .panel img { object-fit: cover; }
 }
 .panel-text {
   position: absolute; left: 0; right: 0; bottom: 0;
@@ -106,6 +107,8 @@ html.home-snap { scroll-snap-type: y mandatory; }
   .panels { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
   .panel.wall img { object-position: center 62%; }
   .panel-text { padding: 48px 16px 14px; }
+  /* the bottom photo's text sits above Safari's toolbar when it is expanded */
+  .panel:last-child .panel-text { padding-bottom: 110px; }
   .panel-text h1 { font-size: 34px; }
   .panel-text h2 { font-size: 26px; }
   .panel-text p:not(.price) { display: none; }
