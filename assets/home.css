@@ -41,12 +41,21 @@ body.home {
   font: italic 500 28px "Cormorant", Georgia, serif;
 }
 
-/* — full-height photo panels — */
-.panels { display: grid; grid-template-columns: 1fr 1fr; }
-.panel {
-  position: relative; margin: 0; overflow: hidden; background: #a38876;
-  height: calc(100vh - 72px); min-height: 520px; max-height: 960px;
+/* — photo deck: two photos per screen, next pair slides up over the last —
+   Each pair is sticky under the 72px header. The .snap markers sit in normal
+   flow where each pair starts, so one scroll lands on one pair. */
+html.home-snap { scroll-snap-type: y mandatory; }
+.snap { display: block; height: 0; scroll-margin-top: 72px; scroll-snap-align: start; scroll-snap-stop: always; }
+/* taller than the screen, so it scrolls freely once you're in it */
+.after { position: relative; background: #fff; scroll-margin-top: 72px; scroll-snap-align: start; }
+.panels {
+  position: sticky; top: 72px;
+  display: grid; grid-template-columns: 1fr 1fr;
+  height: calc(100vh - 72px); height: calc(100svh - 72px);
+  overflow: hidden; background: #fff;
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, .18);
 }
+.panel { position: relative; margin: 0; min-height: 0; overflow: hidden; background: #a38876; }
 .panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .panel-text {
   position: absolute; left: 0; right: 0; bottom: 0;
@@ -100,9 +109,14 @@ body.home {
 .jb-footer .copyright { max-width: 1100px; margin: 36px auto 0; font-size: 12px; color: #6b6560; }
 
 @media (max-width: 760px) {
-  .panels, .story, .visit { grid-template-columns: 1fr; }
-  .story, .visit { gap: 28px; }
+  .story, .visit { grid-template-columns: 1fr; gap: 28px; }
   .jb-footer .cols { grid-template-columns: 1fr; }
-  /* keep the whole wall logo in view on phones */
-  .panel.wall { height: auto; min-height: 0; aspect-ratio: 3 / 4; }
+  /* phones keep two photos per screen, stacked */
+  .panels { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+  .panel.wall img { object-position: center 62%; }
+  .panel-text { padding: 48px 16px 14px; }
+  .panel-text h1 { font-size: 34px; }
+  .panel-text h2 { font-size: 26px; }
+  .panel-text p:not(.price) { display: none; }
+  .jb-btn { padding: 10px 20px; }
 }

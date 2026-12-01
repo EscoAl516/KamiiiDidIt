@@ -351,8 +351,37 @@
     showStep(1);
   }
 
+  // Homepage photo deck: one wheel or trackpad scroll moves exactly one pair
+  // of photos. Touch swipes and the keyboard use the CSS scroll snapping.
+  function initDeck() {
+    var screens = document.querySelectorAll(".deck .panels");
+    if (!screens.length) return;
+    var busyUntil = 0;
+    window.addEventListener("wheel", function (e) {
+      if (e.ctrlKey || !e.deltaY || document.querySelector(".site-nav.is-open")) return;
+      var h = screens[0].offsetHeight;
+      var end = h * screens.length; // where the normal page below begins
+      var y = window.scrollY;
+      var down = e.deltaY > 0;
+      var step = e.deltaMode === 1 ? 40 : 1;
+      // below the deck, scroll normally unless this scroll would re-enter it
+      if (down ? y >= end - 2 : y + e.deltaY * step >= end + 2) return;
+      e.preventDefault();
+      var now = Date.now();
+      if (now < busyUntil) {
+        // swallow the tail of a trackpad flick so it doesn't skip a screen
+        busyUntil = Math.max(busyUntil, now + 180);
+        return;
+      }
+      busyUntil = now + 700;
+      var next = y > end + 2 ? screens.length : Math.round(y / h) + (down ? 1 : -1);
+      window.scrollTo({ top: Math.max(0, Math.min(screens.length, next)) * h, behavior: "smooth" });
+    }, { passive: false });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initNav();
     initWizard();
+    initDeck();
   });
 })();
