@@ -357,6 +357,25 @@
     var screens = document.querySelectorAll(".deck .panels");
     if (!screens.length) return;
     var busyUntil = 0;
+
+    // Animated here rather than with the browser's smooth scrolling, which
+    // jumps straight to the target when system animations are turned off.
+    // Snapping is paused meanwhile so it doesn't fight the in-between frames.
+    function slideTo(top) {
+      var root = document.documentElement;
+      var from = window.scrollY;
+      var start = null;
+      root.style.scrollSnapType = "none";
+      requestAnimationFrame(function frame(now) {
+        if (start === null) start = now;
+        var t = Math.min(1, (now - start) / 600);
+        var eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2;
+        window.scrollTo(0, from + (top - from) * eased);
+        if (t < 1) requestAnimationFrame(frame);
+        else root.style.scrollSnapType = "";
+      });
+    }
+
     window.addEventListener("wheel", function (e) {
       if (e.ctrlKey || !e.deltaY || document.querySelector(".site-nav.is-open")) return;
       var h = screens[0].offsetHeight;
@@ -375,7 +394,7 @@
       }
       busyUntil = now + 700;
       var next = y > end + 2 ? screens.length : Math.round(y / h) + (down ? 1 : -1);
-      window.scrollTo({ top: Math.max(0, Math.min(screens.length, next)) * h, behavior: "smooth" });
+      slideTo(Math.max(0, Math.min(screens.length, next)) * h);
     }, { passive: false });
   }
 
