@@ -28,6 +28,8 @@ html.home-snap { scroll-snap-type: y mandatory; }
   position: sticky; top: 72px;
   display: grid; grid-template-columns: 1fr 1fr;
   height: calc(100vh - 72px); height: calc(100svh - 72px);
+  /* phones: follow the browser's collapsing toolbar so the next photo can't peek out below */
+  height: calc(100dvh - 72px);
   overflow: hidden; background: #fff;
   box-shadow: 0 -8px 24px rgba(0, 0, 0, .18);
 }
